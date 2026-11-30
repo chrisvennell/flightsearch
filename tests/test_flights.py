@@ -514,45 +514,63 @@ class RealConfig(unittest.TestCase):
         gc = next(s for s in self.settings["searches"] if "overland" in s["name"])
         self.assertIs(gc["stitch"]["count_gap_nights"], False)
 
-    def test_colombo_searches_parse_and_cost_nine_calls(self):
-        sets = self.settings["airport_sets"]
-        cmb = [s for s in self.settings["searches"] if s["name"].startswith("CMB")]
-        self.assertEqual(len(cmb), 3)
-        self.assertEqual(sum(sweep_calls(s, sets, date(2026, 11, 14)) for s in cmb), 9)
-        self.assertTrue(all(s["rules"]["base_cap"] == 1100 and s["check_every_days"] == 12 for s in cmb))
-        gold = next(s for s in cmb if "Gold Coast" in s["name"])
-        self.assertEqual(gold["stitch"]["min_gap_hours_by_airport"], {"BNE": 7})
-        second = search_plan(gold, sets)["second"]
-        self.assertTrue(all(q["from"] == "OOL,BNE" and q["to"] == "CMB" for q in second))
-        self.assertEqual([q["depart"] for q in second], ["2027-03-15", "2027-03-16", "2027-03-17"])
+    def test_colombo_and_december_searches_are_gone(self):
+        names = [x["name"] for x in self.settings["searches"]]
+        self.assertFalse([n for n in names if n.startswith(("CMB", "Home"))])
 
-    def test_december_home_searches(self):
-        sets = self.settings["airport_sets"]
-        home = [s for s in self.settings["searches"] if s["name"].startswith("Home 26-30 Dec")]
-        self.assertEqual(len(home), 4)
-        gc, bne, via, south = home
-        shared = [search_plan(x, sets)["main"] for x in (gc, bne)]
-        self.assertEqual(shared[0], shared[1])
-        self.assertEqual([q["depart"] for q in shared[0]], ["2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"])
-        self.assertTrue(all(q["from"] == "OOL,BNE" and q["to"] == "DUD" for q in shared[0]))
-        self.assertEqual(gc["only_from"], ["OOL"])
-        self.assertEqual(bne["only_from"], ["BNE"])
-        plan = search_plan(via, sets)
-        self.assertEqual(len(plan["first"]), 5)
-        self.assertEqual([q["depart"] for q in plan["second"]][-1], "2026-12-31")
-        self.assertTrue(all(q["from"] == "AKL,WLG" and q["to"] == "DUD" for q in plan["second"]))
-        self.assertTrue(via["stitch"]["same_airport"])
-        self.assertEqual(via["stitch"]["max_gap_nights"], 3)
-        self.assertEqual(via["arrive_by"], "2026-12-31 13:00")
-        self.assertEqual(search_plan(south, sets)["main"][0]["to"], "CHC,ZQN")
-        rows = FlightsAgent.plan(self.settings, date(2026, 11, 29))
-        self.assertEqual(sum(r["calls"] for r in rows if r["name"].startswith("Home")), 21)
+    def test_every_search_has_a_group(self):
+        groups = {x["group"] for x in self.settings["searches"]}
+        self.assertEqual(groups, {"Spanish trip", "Auckland in March", "Wellington in February"})
+        self.assertEqual(self.settings["searches"][0]["group"], "Spanish trip")
+
+    def test_new_spanish_searches_share_calls_with_existing_ones(self):
+        rows = {r["name"]: r["calls"] for r in FlightsAgent.plan(self.settings, date(2026, 12, 1))}
+        self.assertEqual(rows["Out: Brisbane to Spain, cheapest"], 0)
+        self.assertEqual(rows["Back: Spain to Brisbane, cheapest"], 0)
+
+    def test_gap_searches_need_four_to_six_days(self):
+        gaps = [x for x in self.settings["searches"] if "4-6 days" in x["name"]]
+        self.assertEqual(len(gaps), 2)
+        for g in gaps:
+            st = g["stitch"]
+            self.assertEqual((st["min_gap_nights"], st["max_gap_nights"]), (4, 6))
+        back = next(g for g in gaps if g["name"].startswith("Back"))
+        self.assertEqual(back["stitch"]["first_only_to"], ["BNE"])
+        self.assertEqual(back["stitch"]["second"]["from"], "OOL")
+
+    def test_auckland_march_search(self):
+        a = next(x for x in self.settings["searches"] if x["group"] == "Auckland in March")
+        plan = search_plan(a, self.settings["airport_sets"])
+        self.assertEqual([q["depart"] for q in plan["first"]], ["2027-03-04", "2027-03-05", "2027-03-06", "2027-03-07"])
+        self.assertEqual(plan["second"][0]["depart"], "2027-03-25")
+        self.assertEqual(plan["second"][-1]["depart"], "2027-03-30")
+        self.assertTrue(all(q["from"] == "DUD" and q["to"] == "AKL" for q in plan["first"]))
 
     def test_brisbane_sydney_hong_kong_allowed_for_overnights(self):
         self.assertTrue({"BNE", "SYD", "HKG"} <= set(self.settings["airport_sets"]["overnight_ok"]))
 
     def test_middle_east_set_in_config_matches_default_codes(self):
         self.assertIn("DXB", self.settings["airport_sets"]["middle_east"])
+
+
+class GapRules(unittest.TestCase):
+    def _it(self, frm, to, dep, arr, price):
+        return {"price": price, "duration": 100, "departs": dep, "arrives": arr, "from": frm, "to": to,
+                "path": [frm, to], "stops": 0, "airlines": ["X"], "overnights": [], "nights_extra": 0,
+                "airports": [frm, to], "stitched": False}
+
+    def test_min_and_max_gap_nights_with_prices(self):
+        first = [self._it("DUD", "OOL", "2027-07-18 08:00", "2027-07-18 12:00", 300)]
+        second = [self._it("BNE", "AGP", f"2027-07-{d} 10:00", f"2027-07-{d} 20:00", 900) for d in (20, 22, 24, 25)]
+        out = stitch(first, second, 72, 168, False, min_gap_nights=4, max_gap_nights=6)
+        self.assertEqual([o["departs"] for o in out], ["2027-07-18 08:00"] * 2)
+        self.assertEqual({o["arrives"][:10] for o in out}, {"2027-07-22", "2027-07-24"})
+        self.assertEqual((out[0]["price1"], out[0]["price2"], out[0]["price"]), (300, 900, 1200))
+
+    def test_only_to(self):
+        it = self._it("AGP", "OOL", "2027-08-04 08:00", "2027-08-05 12:00", 1000)
+        self.assertFalse(is_valid(it, {"only_to": ["BNE"]}, None))
+        self.assertTrue(is_valid({**it, "to": "BNE"}, {"only_to": ["bne"]}, None))
 
 
 if __name__ == "__main__":
