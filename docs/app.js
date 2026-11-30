@@ -109,7 +109,13 @@
       section.appendChild(head);
       if (agent.summary) section.appendChild(el("div", "sub", agent.summary));
       if (agent.error) section.appendChild(el("div", "error", agent.error));
-      (agent.items || []).forEach(function (item) { section.appendChild(card(item)); });
+      var lastGroup = null;
+      (agent.items || []).forEach(function (item) {
+        // Cards of one purpose sit under one heading, in the order the config lists them.
+        if (item.group && item.group !== lastGroup) section.appendChild(el("h3", "group", item.group));
+        lastGroup = item.group || null;
+        section.appendChild(card(item));
+      });
       if (!agent.items || !agent.items.length) section.appendChild(el("p", "empty", "Nothing to show yet."));
       root.appendChild(section);
     });
