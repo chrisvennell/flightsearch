@@ -4,105 +4,68 @@
       "budget": {
         "limit": 250,
         "month": "2026-11",
-        "used": 235
+        "used": 63
       },
       "error": null,
       "items": [
         {
-          "badge": "",
-          "history": [
-            440
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI2LTEyLTI5agcIARIDT09MagcIARIDQk5FcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "OOL-DUD. leaves 29 Dec 09:20, arrives 29 Dec 15:45. 3h 25m total. Jetstar",
-          "title": "Home 26-30 Dec: Gold Coast to Dunedin",
-          "tone": "",
-          "value": "NZD 440"
-        },
-        {
-          "badge": "",
-          "history": [
-            785
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI2LTEyLTMwagcIARIDT09MagcIARIDQk5FcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "BNE-AKL-DUD. leaves 30 Dec 18:30, arrives 31 Dec 11:15. 13h 45m total. Qantas + Jetstar",
-          "title": "Home 26-30 Dec: Brisbane to Dunedin",
-          "tone": "",
-          "value": "NZD 785"
-        },
-        {
-          "badge": "",
-          "history": [
-            722
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI2LTEyLTI5agcIARIDT09MagcIARIDQk5FcgcIARIDQUtMcgcIARIDV0xHQAFIAXABmAEC&tfu=EgIIAg",
-          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI2LTEyLTMwagcIARIDQUtMagcIARIDV0xHcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "BNE-AKL / AKL-DUD. leaves 29 Dec 12:55, arrives 30 Dec 11:15. 19h 20m total. China Airlines + Jetstar. two tickets: AKL to AKL, 14h between tickets",
-          "title": "Home 26-30 Dec: Gold Coast or Brisbane to Dunedin via Auckland or Wellington",
-          "tone": "",
-          "value": "NZD 722"
-        },
-        {
-          "badge": "",
-          "history": [
-            391
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI2LTEyLTI3agcIARIDT09MagcIARIDQk5FcgcIARIDQ0hDcgcIARIDWlFOQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "OOL-CHC. leaves 27 Dec 17:45, arrives 28 Dec 00:05. 3h 20m total. Jetstar",
-          "title": "Home 26-30 Dec: Gold Coast or Brisbane to Christchurch or Queenstown",
-          "tone": "",
-          "value": "NZD 391"
-        },
-        {
           "badge": "within limits",
+          "group": "Spanish trip",
           "history": [
             1537,
             1521,
             1521,
-            1497
+            1497,
+            1521
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI1agcIARIDRFVEcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-CHC-SIN-BCN. leaves 25 Jul 11:20, arrives 26 Jul 06:55. 29h 35m total. Air New Zealand + Singapore Airlines. Limit for this routing NZD 1,600",
+          "subtitle": "DUD-AKL-SIN-BCN. leaves 25 Jul 09:30, arrives 26 Jul 06:55. 31h 25m total. Air New Zealand + Singapore Airlines. Limit for this routing NZD 1,600",
           "title": "Out: DUD to Spain direct booking",
           "tone": "good",
-          "value": "NZD 1,497"
+          "value": "NZD 1,521"
         },
         {
           "badge": "within limits",
+          "group": "Spanish trip",
           "history": [
             1452,
             1213,
             1439,
-            1436
+            1436,
+            1442
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTA3LTI1agcIARIDRFVEcgcIARIDT09MQAFIAXABmAEC&tfu=EgIIAg",
           "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI2agcIARIDQk5FcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL-OOL / BNE-SIN-BCN. leaves 25 Jul 19:40, arrives 27 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: OOL to BNE, 7h between tickets. Limit for this routing NZD 1,600",
+          "subtitle": "DUD-AKL-OOL / BNE-SIN-BCN. leaves 25 Jul 19:40, arrives 27 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: OOL to BNE, 7h between tickets. Tickets NZD 423 + NZD 1,019. Limit for this routing NZD 1,600",
           "title": "Out: via Gold Coast, overland to Brisbane",
           "tone": "good",
-          "value": "NZD 1,436"
+          "value": "NZD 1,442"
         },
         {
           "badge": "within limits",
+          "group": "Spanish trip",
           "history": [
             1461,
             1456,
             1448,
-            1439
+            1439,
+            1452
           ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI3LTA3LTI2agcIARIDRFVEcgcIARIDU1lEcgcIARIDV1NJQAFIAXABmAEC&tfu=EgIIAg",
-          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpvEgoyMDI3LTA3LTI3agcIARIDU1lEagcIARIDV1NJcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL-WSI / SYD-SIN-BCN. leaves 26 Jul 19:40, arrives 28 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: WSI to SYD, 7h between tickets. Limit for this routing NZD 1,600",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI3LTA3LTI1agcIARIDRFVEcgcIARIDU1lEcgcIARIDV1NJQAFIAXABmAEC&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpvEgoyMDI3LTA3LTI2agcIARIDU1lEagcIARIDV1NJcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-AKL-SYD / SYD-SIN-BCN. leaves 25 Jul 19:40, arrives 27 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: SYD to SYD, 6h between tickets. Tickets NZD 434 + NZD 1,018. Limit for this routing NZD 1,600",
           "title": "Out: Sydney to Western Sydney self transfer",
           "tone": "good",
-          "value": "NZD 1,439"
+          "value": "NZD 1,452"
         },
         {
           "badge": "NZD 469 over",
+          "group": "Spanish trip",
           "history": [
             1565,
             1569,
             1570,
+            1569,
             1569
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhqBARIKMjAyNy0wOC0wOGoHCAESA0FHUGoHCAESA1NWUWoHCAESA0dSWGoHCAESA01BRGoHCAESA1ZMQ2oHCAESA0FMQ2oHCAESA0JDTmoHCAESA0JJT2oHCAESA1hSWXIHCAESA0JORXIHCAESA09PTHIHCAESA01DWXIHCAESA0RVREABSAFwAZgBAg&tfu=EgIIAg",
@@ -112,7 +75,68 @@
           "value": "NZD 1,569"
         },
         {
+          "badge": "",
+          "group": "Spanish trip",
+          "history": [
+            830
+          ],
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI4agcIARIDQk5FcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "BNE-CAN-MAD. leaves 28 Jul 10:20, arrives 29 Jul 08:00. 29h 40m total. China Southern",
+          "title": "Out: Brisbane to Spain, cheapest",
+          "tone": "",
+          "value": "NZD 830"
+        },
+        {
+          "badge": "",
+          "group": "Spanish trip",
+          "history": [
+            1569
+          ],
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhqBARIKMjAyNy0wOC0wOGoHCAESA0FHUGoHCAESA1NWUWoHCAESA0dSWGoHCAESA01BRGoHCAESA1ZMQ2oHCAESA0FMQ2oHCAESA0JDTmoHCAESA0JJT2oHCAESA1hSWXIHCAESA0JORXIHCAESA09PTHIHCAESA01DWXIHCAESA0RVREABSAFwAZgBAg&tfu=EgIIAg",
+          "subtitle": "MAD-DXB-BNE. leaves 8 Aug 15:25, arrives 10 Aug 06:25. 31h 00m total. Emirates",
+          "title": "Back: Spain to Brisbane, cheapest",
+          "tone": "",
+          "value": "NZD 1,569"
+        },
+        {
+          "badge": "",
+          "group": "Spanish trip",
+          "history": [
+            1039
+          ],
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTA3LTIyagcIARIDRFVEcgcIARIDT09MQAFIAXABmAEC&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI2agcIARIDQk5FcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-OOL / BNE-CAN-MAD. leaves 22 Jul 15:05, arrives 27 Jul 08:00. 122h 55m total. Jetstar + China Southern. two tickets: OOL to BNE, 89h between tickets. Tickets NZD 209 + NZD 830",
+          "title": "Out: Dunedin to Gold Coast, then 4-6 days later Brisbane to Spain",
+          "tone": "",
+          "value": "NZD 1,039"
+        },
+        {
+          "badge": "",
+          "group": "Spanish trip",
+          "history": [
+            1811
+          ],
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhqBARIKMjAyNy0wOC0xMmoHCAESA0FHUGoHCAESA1NWUWoHCAESA0dSWGoHCAESA01BRGoHCAESA1ZMQ2oHCAESA0FMQ2oHCAESA0JDTmoHCAESA0JJT2oHCAESA1hSWXIHCAESA0JORXIHCAESA09PTHIHCAESA01DWXIHCAESA0RVREABSAFwAZgBAg&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTA4LTE5agcIARIDT09McgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "MAD-DXB-BNE / OOL-DUD. leaves 12 Aug 22:10, arrives 19 Aug 14:05. 149h 55m total. Emirates + Jetstar. two tickets: BNE to OOL, 106h between tickets. Tickets NZD 1,569 + NZD 242",
+          "title": "Back: Spain to Brisbane, then 4-6 days later Gold Coast to Dunedin",
+          "tone": "",
+          "value": "NZD 1,811"
+        },
+        {
+          "badge": "no matching flights",
+          "group": "Auckland in March",
+          "history": [],
+          "link": "https://www.google.com/travel/flights?q=Flights%20for%20Dunedin%20to%20Auckland%20%28arrive%204-7%20Mar%29%20and%20back%20%2825-30%20Mar%29",
+          "subtitle": "No result yet",
+          "title": "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)",
+          "tone": "warn",
+          "value": ""
+        },
+        {
           "badge": "NZD 140 over",
+          "group": "Wellington in February",
           "history": [
             260,
             260,
@@ -124,53 +148,12 @@
           "title": "Dunedin to Wellington return",
           "tone": "",
           "value": "NZD 290"
-        },
-        {
-          "badge": "NZD 1,223 over",
-          "history": [
-            1212,
-            1213,
-            2323
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTE1agcIARIDRFVEcgcIARIDQ01CQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL-DXB-CMB. leaves 15 Mar 11:50, arrives 16 Mar 15:55. 35h 35m total. Jetstar + Emirates. Limit for this routing NZD 1,100",
-          "title": "CMB 15 Mar: one ticket via CHC, AKL or OOL",
-          "tone": "",
-          "value": "NZD 2,323"
-        },
-        {
-          "badge": "within limits",
-          "history": [
-            1067,
-            1039,
-            973
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTE1agcIARIDRFVEcgcIARIDQUtMQAFIAXABmAEC&tfu=EgIIAg",
-          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTE2agcIARIDQUtMcgcIARIDQ01CQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL / AKL-PVG-CMB. leaves 15 Mar 11:50, arrives 17 Mar 19:00. 62h 40m total. Jetstar + China Eastern. two tickets: AKL to AKL, 32h between tickets. Limit for this routing NZD 1,100",
-          "title": "CMB 15 Mar: two tickets via Auckland",
-          "tone": "good",
-          "value": "NZD 973"
-        },
-        {
-          "badge": "NZD 41 over",
-          "history": [
-            1311,
-            1150,
-            1141
-          ],
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTE1agcIARIDRFVEcgcIARIDT09MQAFIAXABmAEC&tfu=EgIIAg",
-          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI3LTAzLTE3agcIARIDT09MagcIARIDQk5FcgcIARIDQ01CQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL-OOL / BNE-PVG-CMB. leaves 15 Mar 19:40, arrives 18 Mar 19:00. 78h 50m total. Air New Zealand + China Eastern. two tickets: OOL to BNE, 25h between tickets. Limit for this routing NZD 1,100",
-          "title": "CMB 15 Mar: two tickets via Gold Coast",
-          "tone": "",
-          "value": "NZD 1,141"
         }
       ],
-      "summary": "0 of 12 searches checked this run, 0 calls",
+      "summary": "9 of 10 searches checked this run, 63 calls",
       "title": "Flights",
-      "updated": "2026-11-29T23:45:26+00:00"
+      "updated": "2026-11-30T03:22:50+00:00"
     }
   },
-  "updated": "2026-11-29T23:45:26+00:00"
+  "updated": "2026-11-30T03:22:50+00:00"
 }

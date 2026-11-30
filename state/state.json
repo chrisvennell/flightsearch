@@ -1,5 +1,10 @@
 {
-    "agents": {
+  "_usage": {
+    "flights": {
+      "2026-11": 63
+    }
+  },
+  "agents": {
     "flights": {
       "Back: Spain to Australia or Dunedin": {
         "best": 1565,
@@ -11,7 +16,7 @@
           "tone": "",
           "value": "NZD 1,569"
         },
-        "checked": "2026-11-26T02:39:20+00:00",
+        "checked": "2026-11-30T03:22:50+00:00",
         "history": [
           [
             "2026-11-12",
@@ -28,11 +33,56 @@
           [
             "2026-11-26",
             1569
+          ],
+          [
+            "2026-11-30",
+            1569
           ]
         ],
         "last": 1569,
         "last_alert_price": null,
-        "last_sweep": "2026-11-26"
+        "last_sweep": "2026-11-30"
+      },
+      "Back: Spain to Brisbane, cheapest": {
+        "best": 1569,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhqBARIKMjAyNy0wOC0wOGoHCAESA0FHUGoHCAESA1NWUWoHCAESA0dSWGoHCAESA01BRGoHCAESA1ZMQ2oHCAESA0FMQ2oHCAESA0JDTmoHCAESA0JJT2oHCAESA1hSWXIHCAESA0JORXIHCAESA09PTHIHCAESA01DWXIHCAESA0RVREABSAFwAZgBAg&tfu=EgIIAg",
+          "subtitle": "MAD-DXB-BNE. leaves 8 Aug 15:25, arrives 10 Aug 06:25. 31h 00m total. Emirates",
+          "title": "Back: Spain to Brisbane, cheapest",
+          "tone": "",
+          "value": "NZD 1,569"
+        },
+        "checked": "2026-11-30T03:22:50+00:00",
+        "history": [
+          [
+            "2026-11-30",
+            1569
+          ]
+        ],
+        "last": 1569,
+        "last_sweep": "2026-11-30"
+      },
+      "Back: Spain to Brisbane, then 4-6 days later Gold Coast to Dunedin": {
+        "best": 1811,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhqBARIKMjAyNy0wOC0xMmoHCAESA0FHUGoHCAESA1NWUWoHCAESA0dSWGoHCAESA01BRGoHCAESA1ZMQ2oHCAESA0FMQ2oHCAESA0JDTmoHCAESA0JJT2oHCAESA1hSWXIHCAESA0JORXIHCAESA09PTHIHCAESA01DWXIHCAESA0RVREABSAFwAZgBAg&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTA4LTE5agcIARIDT09McgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "MAD-DXB-BNE / OOL-DUD. leaves 12 Aug 22:10, arrives 19 Aug 14:05. 149h 55m total. Emirates + Jetstar. two tickets: BNE to OOL, 106h between tickets. Tickets NZD 1,569 + NZD 242",
+          "title": "Back: Spain to Brisbane, then 4-6 days later Gold Coast to Dunedin",
+          "tone": "",
+          "value": "NZD 1,811"
+        },
+        "checked": "2026-11-30T03:22:50+00:00",
+        "history": [
+          [
+            "2026-11-30",
+            1811
+          ]
+        ],
+        "last": 1811,
+        "last_sweep": "2026-11-30"
       },
       "CMB 15 Mar: one ticket via CHC, AKL or OOL": {
         "best": 1212,
@@ -122,6 +172,12 @@
         "last": 1141,
         "last_alert_price": null,
         "last_sweep": "2026-11-26"
+      },
+      "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)": {
+        "card": null,
+        "checked": "2026-11-30T03:22:50+00:00",
+        "last_alert_price": null,
+        "last_sweep": "2026-11-30"
       },
       "Dunedin to Wellington return": {
         "best": 260,
@@ -257,17 +313,37 @@
         "last": 366,
         "last_sweep": "2026-11-28"
       },
+      "Out: Brisbane to Spain, cheapest": {
+        "best": 830,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI4agcIARIDQk5FcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "BNE-CAN-MAD. leaves 28 Jul 10:20, arrives 29 Jul 08:00. 29h 40m total. China Southern",
+          "title": "Out: Brisbane to Spain, cheapest",
+          "tone": "",
+          "value": "NZD 830"
+        },
+        "checked": "2026-11-30T03:22:50+00:00",
+        "history": [
+          [
+            "2026-11-30",
+            830
+          ]
+        ],
+        "last": 830,
+        "last_sweep": "2026-11-30"
+      },
       "Out: DUD to Spain direct booking": {
         "best": 1497,
         "card": {
           "badge": "within limits",
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI1agcIARIDRFVEcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-CHC-SIN-BCN. leaves 25 Jul 11:20, arrives 26 Jul 06:55. 29h 35m total. Air New Zealand + Singapore Airlines. Limit for this routing NZD 1,600",
+          "subtitle": "DUD-AKL-SIN-BCN. leaves 25 Jul 09:30, arrives 26 Jul 06:55. 31h 25m total. Air New Zealand + Singapore Airlines. Limit for this routing NZD 1,600",
           "title": "Out: DUD to Spain direct booking",
           "tone": "good",
-          "value": "NZD 1,497"
+          "value": "NZD 1,521"
         },
-        "checked": "2026-11-26T02:39:20+00:00",
+        "checked": "2026-11-30T03:22:50+00:00",
         "history": [
           [
             "2026-11-12",
@@ -284,24 +360,49 @@
           [
             "2026-11-26",
             1497
+          ],
+          [
+            "2026-11-30",
+            1521
           ]
         ],
-        "last": 1497,
+        "last": 1521,
         "last_alert_price": 1262,
-        "last_sweep": "2026-11-26"
+        "last_sweep": "2026-11-30"
+      },
+      "Out: Dunedin to Gold Coast, then 4-6 days later Brisbane to Spain": {
+        "best": 1039,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTA3LTIyagcIARIDRFVEcgcIARIDT09MQAFIAXABmAEC&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI2agcIARIDQk5FcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-OOL / BNE-CAN-MAD. leaves 22 Jul 15:05, arrives 27 Jul 08:00. 122h 55m total. Jetstar + China Southern. two tickets: OOL to BNE, 89h between tickets. Tickets NZD 209 + NZD 830",
+          "title": "Out: Dunedin to Gold Coast, then 4-6 days later Brisbane to Spain",
+          "tone": "",
+          "value": "NZD 1,039"
+        },
+        "checked": "2026-11-30T03:22:50+00:00",
+        "history": [
+          [
+            "2026-11-30",
+            1039
+          ]
+        ],
+        "last": 1039,
+        "last_sweep": "2026-11-30"
       },
       "Out: Sydney to Western Sydney self transfer": {
         "best": 1439,
         "card": {
           "badge": "within limits",
-          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI3LTA3LTI2agcIARIDRFVEcgcIARIDU1lEcgcIARIDV1NJQAFIAXABmAEC&tfu=EgIIAg",
-          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpvEgoyMDI3LTA3LTI3agcIARIDU1lEagcIARIDV1NJcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL-WSI / SYD-SIN-BCN. leaves 26 Jul 19:40, arrives 28 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: WSI to SYD, 7h between tickets. Limit for this routing NZD 1,600",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhonEgoyMDI3LTA3LTI1agcIARIDRFVEcgcIARIDU1lEcgcIARIDV1NJQAFIAXABmAEC&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpvEgoyMDI3LTA3LTI2agcIARIDU1lEagcIARIDV1NJcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-AKL-SYD / SYD-SIN-BCN. leaves 25 Jul 19:40, arrives 27 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: SYD to SYD, 6h between tickets. Tickets NZD 434 + NZD 1,018. Limit for this routing NZD 1,600",
           "title": "Out: Sydney to Western Sydney self transfer",
           "tone": "good",
-          "value": "NZD 1,439"
+          "value": "NZD 1,452"
         },
-        "checked": "2026-11-26T02:39:20+00:00",
+        "checked": "2026-11-30T03:22:50+00:00",
         "history": [
           [
             "2026-11-13",
@@ -318,11 +419,15 @@
           [
             "2026-11-26",
             1439
+          ],
+          [
+            "2026-11-30",
+            1452
           ]
         ],
-        "last": 1439,
+        "last": 1452,
         "last_alert_price": 1194,
-        "last_sweep": "2026-11-26"
+        "last_sweep": "2026-11-30"
       },
       "Out: via Gold Coast, overland to Brisbane": {
         "best": 1213,
@@ -330,12 +435,12 @@
           "badge": "within limits",
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTA3LTI1agcIARIDRFVEcgcIARIDT09MQAFIAXABmAEC&tfu=EgIIAg",
           "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhpmEgoyMDI3LTA3LTI2agcIARIDQk5FcgcIARIDQUdQcgcIARIDU1ZRcgcIARIDR1JYcgcIARIDTUFEcgcIARIDVkxDcgcIARIDQUxDcgcIARIDQkNOcgcIARIDQklPcgcIARIDWFJZQAFIAXABmAEC&tfu=EgIIAg",
-          "subtitle": "DUD-AKL-OOL / BNE-SIN-BCN. leaves 25 Jul 19:40, arrives 27 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: OOL to BNE, 7h between tickets. Limit for this routing NZD 1,600",
+          "subtitle": "DUD-AKL-OOL / BNE-SIN-BCN. leaves 25 Jul 19:40, arrives 27 Jul 06:55. 45h 15m total. Air New Zealand + Singapore Airlines. two tickets: OOL to BNE, 7h between tickets. Tickets NZD 423 + NZD 1,019. Limit for this routing NZD 1,600",
           "title": "Out: via Gold Coast, overland to Brisbane",
           "tone": "good",
-          "value": "NZD 1,436"
+          "value": "NZD 1,442"
         },
-        "checked": "2026-11-26T02:39:20+00:00",
+        "checked": "2026-11-30T03:22:50+00:00",
         "history": [
           [
             "2026-11-13",
@@ -352,11 +457,15 @@
           [
             "2026-11-26",
             1436
+          ],
+          [
+            "2026-11-30",
+            1442
           ]
         ],
-        "last": 1436,
+        "last": 1442,
         "last_alert_price": 1034,
-        "last_sweep": "2026-11-26"
+        "last_sweep": "2026-11-30"
       }
     }
   }
