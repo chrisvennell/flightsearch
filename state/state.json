@@ -1,10 +1,5 @@
 {
-  "_usage": {
-    "flights": {
-      "2026-11": 235
-    }
-  },
-  "agents": {
+    "agents": {
     "flights": {
       "Back: Spain to Australia or Dunedin": {
         "best": 1565,
