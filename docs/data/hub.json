@@ -125,13 +125,11 @@
           "value": "NZD 1,811"
         },
         {
-          "badge": "no matching flights",
           "group": "Auckland in March",
           "history": [],
           "link": "https://www.google.com/travel/flights?q=Flights%20for%20Dunedin%20to%20Auckland%20%28arrive%204-7%20Mar%29%20and%20back%20%2825-30%20Mar%29",
           "subtitle": "No result yet",
           "title": "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)",
-          "tone": "warn",
           "value": ""
         },
         {
@@ -150,10 +148,10 @@
           "value": "NZD 290"
         }
       ],
-      "summary": "9 of 10 searches checked this run, 63 calls",
+      "summary": "0 of 10 searches checked this run, 0 calls",
       "title": "Flights",
-      "updated": "2026-11-30T03:22:50+00:00"
+      "updated": "2026-11-30T18:00:30+00:00"
     }
   },
-  "updated": "2026-11-30T03:22:50+00:00"
+  "updated": "2026-11-30T18:00:30+00:00"
 }
