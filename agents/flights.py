@@ -126,11 +126,20 @@ class FlightsAgent(Agent):
         cache: dict[tuple, list[dict[str, Any]] | None] = {}  # answers fetched earlier in this run
         searches = [s for s in self.settings.get("searches", []) if s.get("enabled", True) is not False]
 
+        def every_of(s: dict[str, Any]) -> float:
+            return float(s.get("check_every_days", self.settings.get("check_every_days", DEFAULT_EVERY_DAYS)))
+
+        # When one search of a group is due, the others that were not checked lately run in the same
+        # run, so searches that ask the same query share its call.
+        due_groups = {
+            s["group"] for s in searches if s.get("group") and self._due(self.state.get(s["name"], {}), every_of(s))
+        }
+
         for search in searches:
             name = search["name"]
             st = state.setdefault(name, {})
             rules = rules_of(search)
-            every = float(search.get("check_every_days", self.settings.get("check_every_days", DEFAULT_EVERY_DAYS)))
+            every = every_of(search)
 
             try:
                 plan = search_plan(search, sets)
@@ -141,7 +150,7 @@ class FlightsAgent(Agent):
                 items.append(self._card(search, st, currency, "error", "bad", note=f"config problem: {exc}"))
                 continue
 
-            if not self._due(st, every):
+            if not (self._due(st, every) or (search.get("group") in due_groups and not self._fresh(st))):
                 items.append(self._card(search, st, currency))
                 continue
 
@@ -171,15 +180,26 @@ class FlightsAgent(Agent):
 
             if "stitch" in search:
                 spec = search["stitch"]
+                first, second = results["first"], results["second"]
+                if spec.get("first_only_to"):
+                    codes = {c.upper() for c in spec["first_only_to"]}
+                    first = [x for x in first if x["to"] in codes]
+                if spec.get("second_only_from"):
+                    codes = {c.upper() for c in spec["second_only_from"]}
+                    second = [x for x in second if x["from"] in codes]
+                if spec.get("first_arrive_between"):
+                    lo, hi = spec["first_arrive_between"]
+                    first = [x for x in first if lo <= (x.get("arrives") or "")[:10] <= hi]
                 candidates = stitch(
-                    results["first"],
-                    results["second"],
+                    first,
+                    second,
                     float(spec.get("min_gap_hours", 3)),
                     float(spec.get("max_gap_hours", 24)),
                     bool(spec.get("count_gap_nights", True)),
                     min_gap_by_airport=spec.get("min_gap_hours_by_airport"),
                     max_gap_nights=spec.get("max_gap_nights"),
                     same_airport=bool(spec.get("same_airport", False)),
+                    min_gap_nights=spec.get("min_gap_nights"),
                 )
             else:
                 candidates = results["main"]
@@ -227,6 +247,8 @@ class FlightsAgent(Agent):
                 badge, tone = (f"{currency} {over:,} over", "") if shown.get("cap") is not None else ("", "")
             link = shown.get("link") or fallback_link(search)
             detail = describe(shown)
+            if shown.get("price1") is not None:
+                detail += f". Tickets {currency} {shown['price1']:,} + {currency} {shown['price2']:,}"
             if shown.get("cap") is not None:
                 detail += f". Limit for this routing {currency} {int(shown['cap']):,}"
             card = self._item(search, st, currency, link, badge, tone, detail)
@@ -249,6 +271,10 @@ class FlightsAgent(Agent):
                     else Alert(title=f"Price drop: {name}"[:60], message="\n".join(lines), priority=3, click=link, actions=extra)
                 )
 
+        for search, card in zip(searches, items):  # exactly one card is added per search
+            if search.get("group"):
+                card["group"] = search["group"]
+
         summary = f"{swept} of {len(searches)} searches checked this run, {calls} calls"
         if alerts:
             summary += f", {len(alerts)} alert" + ("" if len(alerts) == 1 else "s")
@@ -267,6 +293,13 @@ class FlightsAgent(Agent):
         except (KeyError, TypeError, ValueError):
             return True
         return self.ctx.now - last >= timedelta(days=every_days) - timedelta(hours=2)
+
+    def _fresh(self, st: dict[str, Any]) -> bool:
+        """True when the search was checked within the last 20 hours."""
+        try:
+            return self.ctx.now - datetime.fromisoformat(st["checked"]) < timedelta(hours=20)
+        except (KeyError, TypeError, ValueError):
+            return False
 
     def _fetch(
         self, search: dict[str, Any], query: dict[str, Any], currency: str, api_key: str
