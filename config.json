@@ -63,124 +63,6 @@
       },
       "searches": [
         {
-          "name": "Home 26-30 Dec: Gold Coast to Dunedin",
-          "from": [
-            "OOL",
-            "BNE"
-          ],
-          "to": "DUD",
-          "depart": {
-            "from": "2026-12-26",
-            "to": "2026-12-30"
-          },
-          "only_from": [
-            "OOL"
-          ],
-          "depart_not_before": [
-            {
-              "from": "OOL",
-              "date": "2026-12-26",
-              "time": "10:00"
-            }
-          ],
-          "rules": {
-            "prefer": "cheapest"
-          },
-          "check_every_days": 6
-        },
-        {
-          "name": "Home 26-30 Dec: Brisbane to Dunedin",
-          "from": [
-            "OOL",
-            "BNE"
-          ],
-          "to": "DUD",
-          "depart": {
-            "from": "2026-12-26",
-            "to": "2026-12-30"
-          },
-          "only_from": [
-            "BNE"
-          ],
-          "rules": {
-            "prefer": "cheapest"
-          },
-          "check_every_days": 6
-        },
-        {
-          "name": "Home 26-30 Dec: Gold Coast or Brisbane to Dunedin via Auckland or Wellington",
-          "stitch": {
-            "first": {
-              "from": [
-                "OOL",
-                "BNE"
-              ],
-              "to": [
-                "AKL",
-                "WLG"
-              ],
-              "depart": {
-                "from": "2026-12-26",
-                "to": "2026-12-30"
-              }
-            },
-            "second": {
-              "from": [
-                "AKL",
-                "WLG"
-              ],
-              "to": "DUD",
-              "depart": {
-                "from": "2026-12-26",
-                "to": "2026-12-31"
-              }
-            },
-            "min_gap_hours": 3,
-            "max_gap_hours": 96,
-            "max_gap_nights": 3,
-            "count_gap_nights": false,
-            "same_airport": true
-          },
-          "arrive_by": "2026-12-31 13:00",
-          "depart_not_before": [
-            {
-              "from": "OOL",
-              "date": "2026-12-26",
-              "time": "10:00"
-            }
-          ],
-          "rules": {
-            "prefer": "cheapest"
-          },
-          "check_every_days": 6
-        },
-        {
-          "name": "Home 26-30 Dec: Gold Coast or Brisbane to Christchurch or Queenstown",
-          "from": [
-            "OOL",
-            "BNE"
-          ],
-          "to": [
-            "CHC",
-            "ZQN"
-          ],
-          "depart": {
-            "from": "2026-12-26",
-            "to": "2026-12-30"
-          },
-          "depart_not_before": [
-            {
-              "from": "OOL",
-              "date": "2026-12-26",
-              "time": "10:00"
-            }
-          ],
-          "rules": {
-            "prefer": "cheapest"
-          },
-          "check_every_days": 6
-        },
-        {
           "name": "Out: DUD to Spain direct booking",
           "from": "DUD",
           "to": "@spain",
@@ -198,7 +80,8 @@
             "no_middle_east_cap": 1600,
             "per_overnight_drop": 200,
             "prefer": "shortest"
-          }
+          },
+          "group": "Spanish trip"
         },
         {
           "name": "Out: via Gold Coast, overland to Brisbane",
@@ -233,7 +116,8 @@
             "no_middle_east_cap": 1600,
             "per_overnight_drop": 200,
             "prefer": "shortest"
-          }
+          },
+          "group": "Spanish trip"
         },
         {
           "name": "Out: Sydney to Western Sydney self transfer",
@@ -274,7 +158,8 @@
             "no_middle_east_cap": 1600,
             "per_overnight_drop": 200,
             "prefer": "shortest"
-          }
+          },
+          "group": "Spanish trip"
         },
         {
           "name": "Back: Spain to Australia or Dunedin",
@@ -303,6 +188,171 @@
             "cap_by_destination": {
               "DUD": 1300
             },
+            "prefer": "cheapest"
+          },
+          "group": "Spanish trip"
+        },
+        {
+          "name": "Out: Brisbane to Spain, cheapest",
+          "group": "Spanish trip",
+          "from": "BNE",
+          "to": "@spain",
+          "depart": {
+            "from": "2027-07-23",
+            "to": "2027-07-28"
+          },
+          "arrive_between": [
+            "2027-07-26",
+            "2027-07-30"
+          ],
+          "overnight_ok": "@overnight_ok",
+          "rules": {
+            "prefer": "cheapest"
+          }
+        },
+        {
+          "name": "Back: Spain to Brisbane, cheapest",
+          "group": "Spanish trip",
+          "to": [
+            "BNE",
+            "OOL",
+            "MCY",
+            "DUD"
+          ],
+          "only_to": [
+            "BNE"
+          ],
+          "queries": [
+            {
+              "from": "AGP",
+              "depart": "2027-08-04"
+            },
+            {
+              "from": "@spain",
+              "depart": {
+                "from": "2027-08-05",
+                "to": "2027-08-13"
+              }
+            }
+          ],
+          "rules": {
+            "prefer": "cheapest"
+          }
+        },
+        {
+          "name": "Out: Dunedin to Gold Coast, then 4-6 days later Brisbane to Spain",
+          "group": "Spanish trip",
+          "stitch": {
+            "first": {
+              "from": "DUD",
+              "to": "OOL",
+              "depart": {
+                "from": "2027-07-17",
+                "to": "2027-07-24"
+              }
+            },
+            "second": {
+              "from": "BNE",
+              "to": "@spain",
+              "depart": {
+                "from": "2027-07-23",
+                "to": "2027-07-28"
+              }
+            },
+            "min_gap_hours": 72,
+            "max_gap_hours": 168,
+            "min_gap_nights": 4,
+            "max_gap_nights": 6,
+            "count_gap_nights": false
+          },
+          "arrive_between": [
+            "2027-07-26",
+            "2027-07-30"
+          ],
+          "overnight_ok": "@overnight_ok",
+          "rules": {
+            "prefer": "cheapest"
+          }
+        },
+        {
+          "name": "Back: Spain to Brisbane, then 4-6 days later Gold Coast to Dunedin",
+          "group": "Spanish trip",
+          "stitch": {
+            "first": [
+              {
+                "from": "AGP",
+                "to": [
+                  "BNE",
+                  "OOL",
+                  "MCY",
+                  "DUD"
+                ],
+                "depart": "2027-08-04"
+              },
+              {
+                "from": "@spain",
+                "to": [
+                  "BNE",
+                  "OOL",
+                  "MCY",
+                  "DUD"
+                ],
+                "depart": {
+                  "from": "2027-08-05",
+                  "to": "2027-08-13"
+                }
+              }
+            ],
+            "second": {
+              "from": "OOL",
+              "to": "DUD",
+              "depart": {
+                "from": "2027-08-09",
+                "to": "2027-08-21"
+              }
+            },
+            "first_only_to": [
+              "BNE"
+            ],
+            "min_gap_hours": 72,
+            "max_gap_hours": 168,
+            "min_gap_nights": 4,
+            "max_gap_nights": 6,
+            "count_gap_nights": false
+          },
+          "rules": {
+            "prefer": "cheapest"
+          }
+        },
+        {
+          "name": "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)",
+          "group": "Auckland in March",
+          "stitch": {
+            "first": {
+              "from": "DUD",
+              "to": "AKL",
+              "depart": {
+                "from": "2027-03-04",
+                "to": "2027-03-07"
+              }
+            },
+            "second": {
+              "from": "AKL",
+              "to": "DUD",
+              "depart": {
+                "from": "2027-03-25",
+                "to": "2027-03-30"
+              }
+            },
+            "min_gap_hours": 240,
+            "max_gap_hours": 720,
+            "count_gap_nights": false
+          },
+          "arrive_between": [
+            "2027-03-04",
+            "2027-03-07"
+          ],
+          "rules": {
             "prefer": "cheapest"
           }
         },
@@ -336,95 +386,8 @@
           "rules": {
             "base_cap": 150,
             "prefer": "cheapest"
-          }
-        },
-        {
-          "name": "CMB 15 Mar: one ticket via CHC, AKL or OOL",
-          "from": "DUD",
-          "to": "CMB",
-          "depart": "2027-03-15",
-          "via_any": [
-            "CHC",
-            "AKL",
-            "OOL"
-          ],
-          "overnight_ok": [
-            "OOL",
-            "AKL"
-          ],
-          "rules": {
-            "base_cap": 1100,
-            "prefer": "cheapest"
           },
-          "check_every_days": 12
-        },
-        {
-          "name": "CMB 15 Mar: two tickets via Auckland",
-          "stitch": {
-            "first": {
-              "from": "DUD",
-              "to": "AKL",
-              "depart": "2027-03-15"
-            },
-            "second": {
-              "from": "AKL",
-              "to": "CMB",
-              "depart": {
-                "from": "2027-03-15",
-                "to": "2027-03-17"
-              }
-            },
-            "min_gap_hours": 3,
-            "max_gap_hours": 72,
-            "max_gap_nights": 2,
-            "count_gap_nights": false
-          },
-          "overnight_ok": [
-            "OOL",
-            "AKL"
-          ],
-          "rules": {
-            "base_cap": 1100,
-            "prefer": "cheapest"
-          },
-          "check_every_days": 12
-        },
-        {
-          "name": "CMB 15 Mar: two tickets via Gold Coast",
-          "stitch": {
-            "first": {
-              "from": "DUD",
-              "to": "OOL",
-              "depart": "2027-03-15"
-            },
-            "second": {
-              "from": [
-                "OOL",
-                "BNE"
-              ],
-              "to": "CMB",
-              "depart": {
-                "from": "2027-03-15",
-                "to": "2027-03-17"
-              }
-            },
-            "min_gap_hours": 3,
-            "min_gap_hours_by_airport": {
-              "BNE": 7
-            },
-            "max_gap_hours": 72,
-            "max_gap_nights": 2,
-            "count_gap_nights": false
-          },
-          "overnight_ok": [
-            "OOL",
-            "AKL"
-          ],
-          "rules": {
-            "base_cap": 1100,
-            "prefer": "cheapest"
-          },
-          "check_every_days": 12
+          "group": "Wellington in February"
         }
       ]
     }
