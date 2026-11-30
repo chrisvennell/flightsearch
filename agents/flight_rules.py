@@ -128,11 +128,13 @@ def stitch(
     min_gap_by_airport: dict[str, float] | None = None,
     max_gap_nights: int | None = None,
     same_airport: bool = False,
+    min_gap_nights: int | None = None,
 ) -> list[dict[str, Any]]:
     """Pair two separate tickets where the second leaves a suitable time after the first lands.
 
     Both airports must share a time zone for the gap to be right (OOL and BNE, SYD and WSI).
     With same_airport the second ticket must leave from the airport the first one lands at.
+    min_gap_nights and max_gap_nights count calendar days between landing and the next departure.
     """
     joined: list[dict[str, Any]] = []
     for a in first:
@@ -153,10 +155,14 @@ def stitch(
             between = (leaves.date() - landed.date()).days
             if max_gap_nights is not None and between > max_gap_nights:
                 continue
+            if min_gap_nights is not None and between < min_gap_nights:
+                continue
             nights = between if count_gap_nights else 0
             joined.append(
                 {
                     "price": a["price"] + b["price"],
+                    "price1": a["price"],
+                    "price2": b["price"],
                     "duration": a["duration"] + int(gap.total_seconds() // 60) + b["duration"],
                     "departs": a["departs"],
                     "arrives": b["arrives"],
@@ -226,6 +232,9 @@ def is_valid(
         return False
     only_from = search.get("only_from")
     if only_from and it.get("from") not in {code.upper() for code in only_from}:
+        return False
+    only_to = search.get("only_to")
+    if only_to and it.get("to") not in {code.upper() for code in only_to}:
         return False
     # Not before a local time at an airport on a date, e.g. {"from": "OOL", "date": "2026-12-26", "time": "10:00"}.
     for rule in search.get("depart_not_before") or []:
@@ -298,9 +307,10 @@ def search_plan(search: dict[str, Any], sets: dict[str, list[str]]) -> dict[str,
     """Queries a search needs. Keys: "main", or "first" and "second" for two-ticket searches."""
     if "stitch" in search:
         spec = search["stitch"]
+        # each ticket is one block, or a list of blocks when it needs several kinds of query
         return {
-            "first": expand_queries(spec["first"], {}, sets),
-            "second": expand_queries(spec["second"], {}, sets),
+            key: [q for block in (spec[key] if isinstance(spec[key], list) else [spec[key]]) for q in expand_queries(block, {}, sets)]
+            for key in ("first", "second")
         }
     base = {k: search[k] for k in BLOCK_KEYS if k in search}
     queries: list[dict[str, Any]] = []
