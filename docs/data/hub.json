@@ -3,8 +3,8 @@
     "flights": {
       "budget": {
         "limit": 250,
-        "month": "2026-11",
-        "used": 63
+        "month": "2026-12",
+        "used": 0
       },
       "error": null,
       "items": [
@@ -150,8 +150,8 @@
       ],
       "summary": "0 of 10 searches checked this run, 0 calls",
       "title": "Flights",
-      "updated": "2026-11-30T18:00:30+00:00"
+      "updated": "2026-12-01T08:22:41+00:00"
     }
   },
-  "updated": "2026-11-30T18:00:30+00:00"
+  "updated": "2026-12-01T08:22:41+00:00"
 }
