@@ -1,7 +1,7 @@
 {
   "_usage": {
     "flights": {
-      "2026-12": 68
+      "2026-12": 72
     }
   },
   "agents": {
@@ -194,14 +194,14 @@
       "Dunedin to Wellington return": {
         "best": 242,
         "card": {
-          "badge": "NZD 92 over",
+          "badge": "NZD 119 over",
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoiEgoyMDI3LTAyLTE3QBBIF2oHCAESA0RVRHIHCAESA1dMRxoeEgoyMDI3LTAyLTIyagcIARIDV0xHcgcIARIDRFVEQAFIAXABmAEB&tfu=EgIIAg",
           "subtitle": "DUD-WLG. leaves 17 Feb 17:55, arrives 17 Feb 19:10. 1h 15m total. Air New Zealand. Limit for this routing NZD 150",
           "title": "Dunedin to Wellington return",
           "tone": "",
-          "value": "NZD 242"
+          "value": "NZD 269"
         },
-        "checked": "2026-12-08T05:59:17+00:00",
+        "checked": "2026-12-20T11:28:34+00:00",
         "history": [
           [
             "2026-11-12",
@@ -222,11 +222,15 @@
           [
             "2026-12-08",
             242
+          ],
+          [
+            "2026-12-20",
+            269
           ]
         ],
-        "last": 242,
+        "last": 269,
         "last_alert_price": null,
-        "last_sweep": "2026-12-08"
+        "last_sweep": "2026-12-20"
       },
       "Home 26-30 Dec: Brisbane to Dunedin": {
         "best": 785,

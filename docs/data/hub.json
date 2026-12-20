@@ -4,7 +4,7 @@
       "budget": {
         "limit": 250,
         "month": "2026-12",
-        "used": 68
+        "used": 72
       },
       "error": null,
       "items": [
@@ -141,26 +141,27 @@
           "value": ""
         },
         {
-          "badge": "NZD 92 over",
+          "badge": "NZD 119 over",
           "group": "Wellington in February",
           "history": [
             260,
             260,
             290,
             290,
-            242
+            242,
+            269
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoiEgoyMDI3LTAyLTE3QBBIF2oHCAESA0RVRHIHCAESA1dMRxoeEgoyMDI3LTAyLTIyagcIARIDV0xHcgcIARIDRFVEQAFIAXABmAEB&tfu=EgIIAg",
           "subtitle": "DUD-WLG. leaves 17 Feb 17:55, arrives 17 Feb 19:10. 1h 15m total. Air New Zealand. Limit for this routing NZD 150",
           "title": "Dunedin to Wellington return",
           "tone": "",
-          "value": "NZD 242"
+          "value": "NZD 269"
         }
       ],
-      "summary": "0 of 10 searches checked this run, 0 calls",
+      "summary": "1 of 10 searches checked this run, 4 calls",
       "title": "Flights",
-      "updated": "2026-12-19T20:56:20+00:00"
+      "updated": "2026-12-20T11:28:34+00:00"
     }
   },
-  "updated": "2026-12-19T20:56:20+00:00"
+  "updated": "2026-12-20T11:28:34+00:00"
 }
