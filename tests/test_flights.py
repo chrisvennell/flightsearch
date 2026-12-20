@@ -482,25 +482,15 @@ class RealConfig(unittest.TestCase):
         sets = self.settings["airport_sets"]
         for s in self.settings["searches"]:
             self.assertTrue(search_plan(s, sets))
-        rows = FlightsAgent.plan(self.settings, date(2026, 11, 29))
+        rows = FlightsAgent.plan(self.settings, date(2026, 12, 21))
         self.assertLessEqual(sum(r["per_month"] for r in rows), self.settings["monthly_call_budget"])
 
-    def test_outbound_query_dates(self):
-        sets = self.settings["airport_sets"]
-        direct = search_plan(next(x for x in self.settings["searches"] if x["name"].startswith("Out: DUD")), sets)["main"]
-        self.assertEqual([q["depart"] for q in direct][0], "2027-07-24")
-        self.assertEqual(len(direct), 5)
-        self.assertTrue(all(q["from"] == "DUD" and "AGP" in q["to"] for q in direct))
-
-    def test_return_search_covers_agp_from_aug_4_and_spain_to_aug_12(self):
-        sets = self.settings["airport_sets"]
-        back = next(s for s in self.settings["searches"] if s["name"].startswith("Back"))
-        qs = search_plan(back, sets)["main"]
-        self.assertEqual(qs[0]["from"], "AGP")
-        self.assertEqual(qs[0]["depart"], "2027-08-04")
-        self.assertEqual(sorted({q["depart"] for q in qs})[-1], "2027-08-13")
-        self.assertEqual(qs[1]["depart"], "2027-08-05")
-        self.assertEqual(qs[0]["to"], "BNE,OOL,MCY,DUD")
+    def test_only_the_wanted_searches_remain(self):
+        names = [x["name"] for x in self.settings["searches"]]
+        self.assertEqual(len(names), 5)
+        self.assertFalse([n for n in names if n.startswith(("CMB", "Home", "Out:", "Back:"))])
+        self.assertEqual({x["group"] for x in self.settings["searches"]},
+                         {"Wellington in February", "Auckland in March", "Queensland trip"})
 
     def test_wellington_is_enabled_with_february_dates(self):
         wlg = next(s for s in self.settings["searches"] if s["name"].startswith("Dunedin to Wellington"))
@@ -510,41 +500,50 @@ class RealConfig(unittest.TestCase):
                          [("2027-02-17", "2027-02-21"), ("2027-02-17", "2027-02-22"),
                           ("2027-02-18", "2027-02-21"), ("2027-02-18", "2027-02-22")])
 
-    def test_gold_coast_gap_nights_do_not_reduce_the_limit(self):
-        gc = next(s for s in self.settings["searches"] if "overland" in s["name"])
-        self.assertIs(gc["stitch"]["count_gap_nights"], False)
-
-    def test_colombo_and_december_searches_are_gone(self):
-        names = [x["name"] for x in self.settings["searches"]]
-        self.assertFalse([n for n in names if n.startswith(("CMB", "Home"))])
-
-    def test_every_search_has_a_group(self):
-        groups = {x["group"] for x in self.settings["searches"]}
-        self.assertEqual(groups, {"Spanish trip", "Auckland in March", "Wellington in February"})
-        self.assertEqual(self.settings["searches"][0]["group"], "Spanish trip")
-
-    def test_new_spanish_searches_share_calls_with_existing_ones(self):
-        rows = {r["name"]: r["calls"] for r in FlightsAgent.plan(self.settings, date(2026, 12, 1))}
-        self.assertEqual(rows["Out: Brisbane to Spain, cheapest"], 0)
-        self.assertEqual(rows["Back: Spain to Brisbane, cheapest"], 0)
-
-    def test_gap_searches_need_four_to_six_days(self):
-        gaps = [x for x in self.settings["searches"] if "4-6 days" in x["name"]]
-        self.assertEqual(len(gaps), 2)
-        for g in gaps:
-            st = g["stitch"]
-            self.assertEqual((st["min_gap_nights"], st["max_gap_nights"]), (4, 6))
-        back = next(g for g in gaps if g["name"].startswith("Back"))
-        self.assertEqual(back["stitch"]["first_only_to"], ["BNE"])
-        self.assertEqual(back["stitch"]["second"]["from"], "OOL")
-
     def test_auckland_march_search(self):
         a = next(x for x in self.settings["searches"] if x["group"] == "Auckland in March")
         plan = search_plan(a, self.settings["airport_sets"])
         self.assertEqual([q["depart"] for q in plan["first"]], ["2027-03-04", "2027-03-05", "2027-03-06", "2027-03-07"])
-        self.assertEqual(plan["second"][0]["depart"], "2027-03-25")
-        self.assertEqual(plan["second"][-1]["depart"], "2027-03-30")
+        self.assertEqual([q["depart"] for q in plan["second"]][0::5], ["2027-03-25", "2027-03-30"])
         self.assertTrue(all(q["from"] == "DUD" and q["to"] == "AKL" for q in plan["first"]))
+        self.assertTrue(all(q["from"] == "AKL" and q["to"] == "DUD" for q in plan["second"]))
+        # the arrival window is for the first ticket, so it must not sit on the whole trip
+        self.assertNotIn("arrive_between", a)
+        self.assertEqual(a["stitch"]["first_arrive_between"], ["2027-03-04", "2027-03-07"])
+
+    def test_queensland_one_way_searches(self):
+        sets = self.settings["airport_sets"]
+        qs = [x for x in self.settings["searches"] if x["group"] == "Queensland trip"]
+        self.assertEqual(len(qs), 3)
+        a, b, c = (search_plan(x, sets)["main"] for x in qs)
+        self.assertEqual([q["depart"] for q in a], ["2027-07-10", "2027-07-11"])
+        self.assertEqual([q["depart"] for q in b], ["2027-07-24", "2027-07-25", "2027-07-26", "2027-07-27", "2027-07-28"])
+        self.assertEqual([q["depart"] for q in c], ["2027-08-13", "2027-08-14", "2027-08-15"])
+        self.assertTrue(all(q["from"] == "DUD" and q["to"] == "BNE,OOL,MCY" and q["return"] is None for q in a + b))
+        self.assertTrue(all(q["from"] == "BNE,OOL,MCY" and q["to"] == "DUD" for q in c))
+        self.assertTrue(all(x["rules"] == {"prefer": "cheapest"} for x in qs))
+
+    def test_auckland_search_returns_a_result_with_two_tickets(self):
+        a = next(x for x in self.settings["searches"] if x["group"] == "Auckland in March")
+        settings = {**self.settings, "searches": [a]}
+
+        def http(url, timeout):
+            q = parse_qs(urlparse(url).query)
+            day, frm, to = q["outbound_date"][0], q["departure_id"][0], q["arrival_id"][0]
+            price = 200 if frm == "DUD" else 150
+            return {
+                "search_metadata": {"google_flights_url": f"https://example.com/{frm}{day}"},
+                "best_flights": [{"price": price, "total_duration": 120, "flights": [{
+                    "departure_airport": {"id": frm, "time": f"{day} 08:00"},
+                    "arrival_airport": {"id": to, "time": f"{day} 10:00"}, "airline": "X"}]}],
+            }
+
+        res = FlightsAgent(settings, {}, make_ctx(http), None).run()
+        card = res.items[0]
+        self.assertNotIn(card["badge"], ("no matching flights", "error"))
+        self.assertEqual(card["value"], "NZD 350")
+        self.assertTrue(card["link"].startswith("https://") and card["link2"].startswith("https://"))
+        self.assertIn("Tickets NZD 200 + NZD 150", card["subtitle"])
 
     def test_brisbane_sydney_hong_kong_allowed_for_overnights(self):
         self.assertTrue({"BNE", "SYD", "HKG"} <= set(self.settings["airport_sets"]["overnight_ok"]))
