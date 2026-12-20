@@ -1,11 +1,31 @@
 {
   "_usage": {
     "flights": {
-      "2026-12": 72
+      "2026-12": 92
     }
   },
   "agents": {
     "flights": {
+      "BNE/OOL/MCY to DUD, 13-15 Aug, one way": {
+        "best": 266,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA4LTE0agcIARIDQk5FagcIARIDT09MagcIARIDTUNZcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "OOL-DUD. leaves 14 Aug 08:45, arrives 14 Aug 14:05. 3h 20m total. Jetstar",
+          "title": "BNE/OOL/MCY to DUD, 13-15 Aug, one way",
+          "tone": "",
+          "value": "NZD 266"
+        },
+        "checked": "2026-12-20T11:56:59+00:00",
+        "history": [
+          [
+            "2026-12-20",
+            266
+          ]
+        ],
+        "last": 266,
+        "last_sweep": "2026-12-20"
+      },
       "Back: Spain to Australia or Dunedin": {
         "best": 1565,
         "card": {
@@ -185,11 +205,67 @@
         "last_alert_price": null,
         "last_sweep": "2026-11-26"
       },
+      "DUD to BNE/OOL/MCY, 10-11 Jul, one way": {
+        "best": 311,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA3LTEwagcIARIDRFVEcgcIARIDQk5FcgcIARIDT09McgcIARIDTUNZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-OOL. leaves 10 Jul 15:05, arrives 10 Jul 16:45. 3h 40m total. Jetstar",
+          "title": "DUD to BNE/OOL/MCY, 10-11 Jul, one way",
+          "tone": "",
+          "value": "NZD 311"
+        },
+        "checked": "2026-12-20T11:56:59+00:00",
+        "history": [
+          [
+            "2026-12-20",
+            311
+          ]
+        ],
+        "last": 311,
+        "last_sweep": "2026-12-20"
+      },
+      "DUD to BNE/OOL/MCY, 24-28 Jul, one way": {
+        "best": 210,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA3LTI0agcIARIDRFVEcgcIARIDQk5FcgcIARIDT09McgcIARIDTUNZQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-OOL. leaves 24 Jul 15:05, arrives 24 Jul 16:45. 3h 40m total. Jetstar",
+          "title": "DUD to BNE/OOL/MCY, 24-28 Jul, one way",
+          "tone": "",
+          "value": "NZD 210"
+        },
+        "checked": "2026-12-20T11:56:59+00:00",
+        "history": [
+          [
+            "2026-12-20",
+            210
+          ]
+        ],
+        "last": 210,
+        "last_sweep": "2026-12-20"
+      },
       "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)": {
-        "card": null,
-        "checked": "2026-12-12T09:13:15+00:00",
+        "best": 244,
+        "card": {
+          "badge": "",
+          "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTA3agcIARIDRFVEcgcIARIDQUtMQAFIAXABmAEC&tfu=EgIIAg",
+          "link2": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTI1agcIARIDQUtMcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
+          "subtitle": "DUD-AKL / AKL-DUD. leaves 7 Mar 11:50, arrives 25 Mar 11:15. 431h 25m total. Jetstar. two tickets: AKL to AKL, 428h between tickets. Tickets NZD 137 + NZD 107",
+          "title": "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)",
+          "tone": "",
+          "value": "NZD 244"
+        },
+        "checked": "2026-12-20T11:56:59+00:00",
+        "history": [
+          [
+            "2026-12-20",
+            244
+          ]
+        ],
+        "last": 244,
         "last_alert_price": null,
-        "last_sweep": "2026-12-12"
+        "last_sweep": "2026-12-20"
       },
       "Dunedin to Wellington return": {
         "best": 242,
