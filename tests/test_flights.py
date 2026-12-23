@@ -448,6 +448,22 @@ class AgentRun(unittest.TestCase):
         self.assertEqual([c["value"] for c in result.items], ["NZD 300", "NZD 250"])
         self.assertTrue(all(c["badge"] == "" for c in result.items))
 
+    def test_force_check_runs_a_search_that_is_not_due(self):
+        st = {"S": {"checked": NOW.isoformat(timespec="seconds"), "last": 100}}
+        search = {"name": "S", "from": "DUD", "to": "AKL", "depart": "2027-03-04", "rules": {"prefer": "cheapest"}}
+        settings = {"searches": [search], "check_every_days": 5}
+        calls = []
+
+        def http(url, timeout):
+            calls.append(url)
+            return {"best_flights": []}
+
+        FlightsAgent(settings, st, make_ctx(http), None).run()
+        self.assertEqual(len(calls), 0)
+        env = {"SERPAPI_API_KEY": "K", "FORCE_CHECK": "1"}
+        FlightsAgent(settings, st, make_ctx(http, env), None).run()
+        self.assertEqual(len(calls), 1)
+
     def test_no_secret_in_output(self):
         result = agent().run()
         self.assertNotIn("SECRETKEY", json.dumps([result.items, result.state]))
