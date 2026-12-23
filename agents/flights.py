@@ -288,6 +288,8 @@ class FlightsAgent(Agent):
         Runs happen twice a day, so the interval is met to within a couple of
         hours of tolerance, which also absorbs late scheduler starts.
         """
+        if self.ctx.env.get("FORCE_CHECK") == "1":  # set by the "force" box when running the workflow by hand
+            return True
         try:
             last = datetime.fromisoformat(st["checked"])
         except (KeyError, TypeError, ValueError):
