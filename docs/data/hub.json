@@ -4,7 +4,7 @@
       "budget": {
         "limit": 250,
         "month": "2026-12",
-        "used": 92
+        "used": 116
       },
       "error": null,
       "items": [
@@ -17,6 +17,7 @@
             290,
             290,
             242,
+            269,
             269
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoiEgoyMDI3LTAyLTE3QBBIF2oHCAESA0RVRHIHCAESA1dMRxoeEgoyMDI3LTAyLTIyagcIARIDV0xHcgcIARIDRFVEQAFIAXABmAEB&tfu=EgIIAg",
@@ -29,6 +30,7 @@
           "badge": "",
           "group": "Auckland in March",
           "history": [
+            244,
             244
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoeEgoyMDI3LTAzLTA3agcIARIDRFVEcgcIARIDQUtMQAFIAXABmAEC&tfu=EgIIAg",
@@ -42,18 +44,20 @@
           "badge": "",
           "group": "Queensland trip",
           "history": [
-            311
+            311,
+            291
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA3LTEwagcIARIDRFVEcgcIARIDQk5FcgcIARIDT09McgcIARIDTUNZQAFIAXABmAEC&tfu=EgIIAg",
           "subtitle": "DUD-OOL. leaves 10 Jul 15:05, arrives 10 Jul 16:45. 3h 40m total. Jetstar",
           "title": "DUD to BNE/OOL/MCY, 10-11 Jul, one way",
           "tone": "",
-          "value": "NZD 311"
+          "value": "NZD 291"
         },
         {
           "badge": "",
           "group": "Queensland trip",
           "history": [
+            210,
             210
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA3LTI0agcIARIDRFVEcgcIARIDQk5FcgcIARIDT09McgcIARIDTUNZQAFIAXABmAEC&tfu=EgIIAg",
@@ -66,6 +70,7 @@
           "badge": "",
           "group": "Queensland trip",
           "history": [
+            266,
             266
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA4LTE0agcIARIDQk5FagcIARIDT09MagcIARIDTUNZcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
@@ -75,10 +80,10 @@
           "value": "NZD 266"
         }
       ],
-      "summary": "0 of 5 searches checked this run, 0 calls",
+      "summary": "5 of 5 searches checked this run, 24 calls",
       "title": "Flights",
-      "updated": "2026-12-23T08:47:08+00:00"
+      "updated": "2026-12-23T09:42:34+00:00"
     }
   },
-  "updated": "2026-12-23T08:47:08+00:00"
+  "updated": "2026-12-23T09:42:34+00:00"
 }
