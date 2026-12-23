@@ -2,9 +2,16 @@ name: agents
 
 on:
   schedule:
+    # 06:00 and 18:00 UTC. In New Zealand that is 7am and 7pm during daylight
+    # saving time, and 6am and 6pm the rest of the year.
     - cron: "0 6 * * *"
     - cron: "0 18 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Check every search now, even if it was checked recently"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,6 +43,7 @@ jobs:
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FORCE_CHECK: ${{ inputs.force && '1' || '' }}
 
       - name: Save results
         run: |
