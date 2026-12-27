@@ -1,22 +1,22 @@
 {
   "_usage": {
     "flights": {
-      "2026-12": 140
+      "2026-12": 164
     }
   },
   "agents": {
     "flights": {
       "BNE/OOL/MCY to DUD, 13-15 Aug, one way": {
-        "best": 266,
+        "best": 221,
         "card": {
           "badge": "",
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA4LTE0agcIARIDQk5FagcIARIDT09MagcIARIDTUNZcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
           "subtitle": "OOL-DUD. leaves 14 Aug 08:45, arrives 14 Aug 14:05. 3h 20m total. Jetstar",
           "title": "BNE/OOL/MCY to DUD, 13-15 Aug, one way",
           "tone": "",
-          "value": "NZD 266"
+          "value": "NZD 221"
         },
-        "checked": "2026-12-26T23:01:18+00:00",
+        "checked": "2026-12-27T08:07:58+00:00",
         "history": [
           [
             "2026-12-20",
@@ -29,10 +29,15 @@
           [
             "2026-12-26",
             266
+          ],
+          [
+            "2026-12-27",
+            221
           ]
         ],
-        "last": 266,
-        "last_sweep": "2026-12-26"
+        "last": 221,
+        "last_alert_price": 221,
+        "last_sweep": "2026-12-27"
       },
       "Back: Spain to Australia or Dunedin": {
         "best": 1565,
@@ -223,7 +228,7 @@
           "tone": "",
           "value": "NZD 291"
         },
-        "checked": "2026-12-26T23:01:18+00:00",
+        "checked": "2026-12-27T08:07:58+00:00",
         "history": [
           [
             "2026-12-20",
@@ -236,10 +241,14 @@
           [
             "2026-12-26",
             291
+          ],
+          [
+            "2026-12-27",
+            291
           ]
         ],
         "last": 291,
-        "last_sweep": "2026-12-26"
+        "last_sweep": "2026-12-27"
       },
       "DUD to BNE/OOL/MCY, 24-28 Jul, one way": {
         "best": 210,
@@ -251,7 +260,7 @@
           "tone": "",
           "value": "NZD 210"
         },
-        "checked": "2026-12-26T23:01:18+00:00",
+        "checked": "2026-12-27T08:07:58+00:00",
         "history": [
           [
             "2026-12-20",
@@ -264,10 +273,14 @@
           [
             "2026-12-26",
             210
+          ],
+          [
+            "2026-12-27",
+            210
           ]
         ],
         "last": 210,
-        "last_sweep": "2026-12-26"
+        "last_sweep": "2026-12-27"
       },
       "Dunedin to Auckland (arrive 4-7 Mar) and back (25-30 Mar)": {
         "best": 244,
@@ -280,7 +293,7 @@
           "tone": "",
           "value": "NZD 244"
         },
-        "checked": "2026-12-26T23:01:18+00:00",
+        "checked": "2026-12-27T08:07:58+00:00",
         "history": [
           [
             "2026-12-20",
@@ -293,11 +306,15 @@
           [
             "2026-12-26",
             244
+          ],
+          [
+            "2026-12-27",
+            244
           ]
         ],
         "last": 244,
         "last_alert_price": null,
-        "last_sweep": "2026-12-26"
+        "last_sweep": "2026-12-27"
       },
       "Dunedin to Wellington return": {
         "best": 242,
@@ -309,7 +326,7 @@
           "tone": "",
           "value": "NZD 277"
         },
-        "checked": "2026-12-26T23:01:18+00:00",
+        "checked": "2026-12-27T08:07:58+00:00",
         "history": [
           [
             "2026-11-12",
@@ -342,11 +359,15 @@
           [
             "2026-12-26",
             277
+          ],
+          [
+            "2026-12-27",
+            277
           ]
         ],
         "last": 277,
         "last_alert_price": null,
-        "last_sweep": "2026-12-26"
+        "last_sweep": "2026-12-27"
       },
       "Home 26-30 Dec: Brisbane to Dunedin": {
         "best": 785,
