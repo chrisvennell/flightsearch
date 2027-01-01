@@ -3,13 +3,13 @@
     "flights": {
       "budget": {
         "limit": 250,
-        "month": "2026-12",
-        "used": 164
+        "month": "2027-01",
+        "used": 24
       },
       "error": null,
       "items": [
         {
-          "badge": "NZD 127 over",
+          "badge": "NZD 132 over",
           "group": "Wellington in February",
           "history": [
             260,
@@ -20,18 +20,20 @@
             269,
             269,
             277,
-            277
+            277,
+            282
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhoiEgoyMDI3LTAyLTE3QBBIF2oHCAESA0RVRHIHCAESA1dMRxoeEgoyMDI3LTAyLTIyagcIARIDV0xHcgcIARIDRFVEQAFIAXABmAEB&tfu=EgIIAg",
           "subtitle": "DUD-WLG. leaves 17 Feb 17:55, arrives 17 Feb 19:10. 1h 15m total. Air New Zealand. Limit for this routing NZD 150",
           "title": "Dunedin to Wellington return",
           "tone": "",
-          "value": "NZD 277"
+          "value": "NZD 282"
         },
         {
           "badge": "",
           "group": "Auckland in March",
           "history": [
+            244,
             244,
             244,
             244,
@@ -51,18 +53,20 @@
             311,
             291,
             291,
-            291
+            291,
+            311
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA3LTEwagcIARIDRFVEcgcIARIDQk5FcgcIARIDT09McgcIARIDTUNZQAFIAXABmAEC&tfu=EgIIAg",
           "subtitle": "DUD-OOL. leaves 10 Jul 15:05, arrives 10 Jul 16:45. 3h 40m total. Jetstar",
           "title": "DUD to BNE/OOL/MCY, 10-11 Jul, one way",
           "tone": "",
-          "value": "NZD 291"
+          "value": "NZD 311"
         },
         {
           "badge": "",
           "group": "Queensland trip",
           "history": [
+            210,
             210,
             210,
             210,
@@ -81,19 +85,20 @@
             266,
             266,
             266,
-            221
+            221,
+            268
           ],
           "link": "https://www.google.com/travel/flights?hl=en&gl=nz&curr=NZD&tfs=CBwQAhowEgoyMDI3LTA4LTE0agcIARIDQk5FagcIARIDT09MagcIARIDTUNZcgcIARIDRFVEQAFIAXABmAEC&tfu=EgIIAg",
           "subtitle": "OOL-DUD. leaves 14 Aug 08:45, arrives 14 Aug 14:05. 3h 20m total. Jetstar",
           "title": "BNE/OOL/MCY to DUD, 13-15 Aug, one way",
           "tone": "",
-          "value": "NZD 221"
+          "value": "NZD 268"
         }
       ],
-      "summary": "0 of 5 searches checked this run, 0 calls",
+      "summary": "5 of 5 searches checked this run, 24 calls",
       "title": "Flights",
-      "updated": "2026-12-31T23:13:19+00:00"
+      "updated": "2027-01-01T14:20:18+00:00"
     }
   },
-  "updated": "2026-12-31T23:13:19+00:00"
+  "updated": "2027-01-01T14:20:18+00:00"
 }
